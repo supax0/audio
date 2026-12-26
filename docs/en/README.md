@@ -63,6 +63,10 @@ supax add audio
 - Each object is reserved with its `…_allocate` function, initialized where it stands and not moved after that; `ma_free` gives its memory back.
 - The library's internal tools have no Arabic names: locks, jobs and notifications, and the functions that take wide-character paths or memory reserved beforehand.
 
+## Dependencies
+
+Installed automatically: [c_vectors](https://github.com/supax0/c_vectors)
+
 ## License
 
 [MIT](../../LICENSE) for the package. miniaudio is public domain or under the MIT-0 license, as its user chooses; the text is in [src/miniaudio/LICENSE](../../src/miniaudio/LICENSE).

@@ -8,5 +8,8 @@ repository = "https://github.com/supax0/audio"
 [package.names]
 ar = "صوت"
 
+[dependencies]
+c_vectors = "0.1.2"
+
 [lib]
 path = "src/audio.sn"
