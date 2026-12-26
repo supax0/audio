@@ -1,0 +1,20 @@
+// miniaudio: every module names the declarations of one part of the library.
+module buffer { ar: مخازن };
+module configuration { ar: إعداد };
+module conversion { ar: تحويل };
+module data_source { ar: مصدر_بيانات };
+module decoder { ar: فك_ترميز };
+module device { ar: أجهزة };
+module effect { ar: مؤثرات };
+module encoder { ar: ترميز };
+module engine { ar: محرك_صوت };
+module error { ar: أخطاء };
+module file_system { ar: نظام_ملفات };
+module filter { ar: مرشحات };
+module generation { ar: توليد };
+module node { ar: عقد };
+module resource { ar: موارد };
+module sound { ar: أصوات };
+module source { ar: مصدر };
+module spatial { ar: صوت_مكاني };
+module volume { ar: مستوى };

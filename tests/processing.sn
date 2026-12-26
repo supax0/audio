@@ -1,0 +1,175 @@
+// Sound made, written, read and mixed without a sound card.
+import std.panicking;
+import std.fs.mutation;
+import std.ffi.c_str;
+import std.time;
+import audio.configuration;
+import audio.conversion;
+import audio.data_source;
+import audio.decoder;
+import audio.device;
+import audio.encoder;
+import audio.engine;
+import audio.error;
+import audio.generation;
+import audio.sound;
+import audio.volume;
+
+def samples(count: int): vector f32 {
+    let out: mutable vector f32 = [];
+    for _ in 0..count { append(out, 0.0); };
+    return out;
+}
+
+def address(first: &mutable f32): *mutable unit {
+    unsafe { return ((first as *mutable f32) as u64) as *mutable unit; }
+}
+
+def succeeded(code: ma_result): bool { return (code as int) == (MA_SUCCESS as int); }
+
+def free_object(object: u64): unit {
+    unsafe { ma_free(object as *mutable unit, 0 as *ma_allocation_callbacks); }
+}
+
+// A 1000 Hz sine: 48 frames of one channel in each period.
+def sine(): *mutable ma_waveform {
+    let settings: ma_waveform_config = ma_waveform_config_init(
+        ma_format_f32 as ma_format, 1, 48000, ma_waveform_type_sine as ma_waveform_type, 0.5, 1000.0
+    );
+    let wave: *mutable ma_waveform = ma_waveform_allocate();
+    assert(succeeded(ma_waveform_init(&settings, wave)));
+    return wave;
+}
+
+@@test
+def a_sine_has_its_amplitude_and_period(): unit {
+    let wave: *mutable ma_waveform = sine();
+    let frames: mutable vector f32 = samples(48);
+    let count: mutable u64 = 0;
+    assert(succeeded(ma_waveform_read_pcm_frames(wave, address(&mutable frames[0]), 48, &mutable count)));
+    assert(count == 48);
+    assert(frames[0] > -0.001 && frames[0] < 0.001);
+    assert(frames[12] > 0.499 && frames[12] < 0.501);
+    assert(frames[36] < -0.499 && frames[36] > -0.501);
+    ma_waveform_uninit(wave);
+    free_object(wave as u64);
+}
+
+@@test
+def a_file_holds_the_sound_written_to_it(): unit {
+    let path: vector u8 = nul_terminated_bytes_from_text("tests/written.wav");
+    let wave: *mutable ma_waveform = sine();
+    let frames: mutable vector f32 = samples(4800);
+    ma_waveform_read_pcm_frames(wave, address(&mutable frames[0]), 4800, 0 as *mutable u64);
+    let settings: ma_encoder_config = ma_encoder_config_init(
+        ma_encoding_format_wav as ma_encoding_format, ma_format_f32 as ma_format, 1, 48000
+    );
+    let encoder: *mutable ma_encoder = ma_encoder_allocate();
+    assert(succeeded(ma_encoder_init_file(&path[0], &settings, encoder)));
+    let written: mutable u64 = 0;
+    assert(succeeded(ma_encoder_write_pcm_frames(encoder, address(&mutable frames[0]), 4800, &mutable written)));
+    assert(written == 4800);
+    ma_encoder_uninit(encoder);
+
+    let decoder: *mutable ma_decoder = ma_decoder_allocate();
+    assert(succeeded(ma_decoder_init_file(&path[0], 0 as *ma_decoder_config, decoder)));
+    let length: mutable u64 = 0;
+    assert(succeeded(ma_decoder_get_length_in_pcm_frames(decoder, &mutable length)));
+    assert(length == 4800);
+    let read: mutable vector f32 = samples(4800);
+    let count: mutable u64 = 0;
+    assert(succeeded(ma_decoder_read_pcm_frames(decoder, address(&mutable read[0]), 4800, &mutable count)));
+    assert(count == 4800);
+    for f in 0..4800 { assert(read[f] == frames[f]); };
+    ma_decoder_uninit(decoder);
+    free_object(decoder as u64);
+    free_object(encoder as u64);
+    ma_waveform_uninit(wave);
+    free_object(wave as u64);
+    match remove_file(&"tests/written.wav") with | result.ok(_) -> { } | result.err(_) -> { assert(false); };
+}
+
+@@test
+def an_engine_mixes_a_sound_at_its_level(): unit {
+    let settings: mutable ma_engine_config = ma_engine_config_init();
+    settings.noDevice := 1;
+    settings.channels := 2;
+    settings.sampleRate := 48000;
+    let engine: *mutable ma_engine = ma_engine_allocate();
+    assert(succeeded(ma_engine_init(&settings, engine)));
+    let wave: *mutable ma_waveform = sine();
+    let sound: *mutable ma_sound = ma_sound_allocate();
+    let flags: u32 = (MA_SOUND_FLAG_NO_SPATIALIZATION as u32) | (MA_SOUND_FLAG_NO_PITCH as u32);
+    let source: *mutable ma_data_source;
+    unsafe { source := (wave as u64) as *mutable ma_data_source; }
+    assert(succeeded(ma_sound_init_from_data_source(
+        engine, source, flags, 0 as *mutable ma_sound_group, sound
+    )));
+    ma_sound_set_volume(sound, 0.5);
+    assert(succeeded(ma_sound_start(sound)));
+    assert(ma_sound_is_playing(sound) != 0);
+    let mixed: mutable vector f32 = samples(9600);
+    let count: mutable u64 = 0;
+    assert(succeeded(ma_engine_read_pcm_frames(engine, address(&mutable mixed[0]), 4800, &mutable count)));
+    assert(count == 4800);
+    let peak: mutable f32 = 0.0;
+    for f in 0..4800 {
+        assert(mixed[2 * f] == mixed[2 * f + 1]);
+        if (f >= 2400 && mixed[2 * f] > peak) { peak := mixed[2 * f]; };
+    };
+    assert(peak > 0.24 && peak < 0.26);
+    ma_sound_uninit(sound);
+    ma_waveform_uninit(wave);
+    ma_engine_uninit(engine);
+    free_object(sound as u64);
+    free_object(wave as u64);
+    free_object(engine as u64);
+}
+
+// Counts the frames asked of the program in the number behind pUserData.
+@@c_abi
+def count_frames(device: *mutable ma_device, _output: *mutable unit, _input: *unit, frames: u32): unit {
+    unsafe {
+        let total: *mutable u64 = ((*device).pUserData as u64) as *mutable u64;
+        *total := *total + (frames as u64);
+    }
+}
+
+@@test
+def a_device_asks_the_program_for_frames(): unit {
+    let system: ma_backend = ma_backend_null as ma_backend;
+    let context: *mutable ma_context = ma_context_allocate();
+    assert(succeeded(ma_context_init(&system, 1, 0 as *ma_context_config, context)));
+    let total: mutable u64 = 0;
+    let settings: mutable ma_device_config = ma_device_config_init(ma_device_type_playback as ma_device_type);
+    settings.sampleRate := 48000;
+    settings.dataCallback := c_function_address(count_frames);
+    unsafe { settings.pUserData := (((&mutable total) as *mutable u64) as u64) as *mutable unit; }
+    let device: *mutable ma_device = ma_device_allocate();
+    assert(succeeded(ma_device_init(context, &settings, device)));
+    assert(succeeded(ma_device_start(device)));
+    assert(ma_device_is_started(device) != 0);
+    // The device runs in its own thread.
+    let asked: *u64;
+    unsafe { asked := (((&mutable total) as *mutable u64) as u64) as *u64; }
+    let tries: mutable int = 0;
+    let count: mutable u64 = 0;
+    while (count == 0 && tries < 500) {
+        match sleep_ns(10000000) with | result.ok(_) -> { } | result.err(_) -> { assert(false); };
+        unsafe { count := *asked; }
+        tries := tries + 1;
+    }
+    assert(succeeded(ma_device_stop(device)));
+    ma_device_uninit(device);
+    assert(count > 0);
+    assert(succeeded(ma_context_uninit(context)));
+    free_object(device as u64);
+    free_object(context as u64);
+}
+
+@@test
+def levels_and_formats_convert(): unit {
+    let level: f32 = ma_volume_db_to_linear(-20.0);
+    assert(level > 0.0999 && level < 0.1001);
+    assert(ma_get_bytes_per_sample(ma_format_s24 as ma_format) == 3);
+}

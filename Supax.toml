@@ -1,0 +1,12 @@
+[package]
+name = "audio"
+version = "0.1.2"
+description = "Playing, recording and processing sound with Arabic and English names"
+license = "MIT"
+repository = "https://github.com/supax0/audio"
+
+[package.names]
+ar = "صوت"
+
+[lib]
+path = "src/audio.sn"

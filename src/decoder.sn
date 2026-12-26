@@ -1,0 +1,50 @@
+// Reading WAV, FLAC and MP3.
+استورد صوت.مصدر;
+
+عام مرادف ma_decoder = ma_decoder;
+عام مرادف مفكك_ترميز = ma_decoder;
+عام مرادف ma_decoder_config = ma_decoder_config;
+عام مرادف إعداد_مفكك_ترميز = ma_decoder_config;
+عام مرادف ma_decoder_read_proc = ma_decoder_read_proc;
+عام مرادف رد_نداء_قراءة_مفكك = ma_decoder_read_proc;
+عام مرادف ma_decoder_seek_proc = ma_decoder_seek_proc;
+عام مرادف رد_نداء_انتقال_مفكك = ma_decoder_seek_proc;
+عام مرادف ma_decoder_tell_proc = ma_decoder_tell_proc;
+عام مرادف رد_نداء_موضع_مفكك = ma_decoder_tell_proc;
+
+عام مرادف ma_decoder_allocate = ma_decoder_allocate;
+عام مرادف احجز_مفكك_ترميز = ma_decoder_allocate;
+
+عام مرادف ma_decoder_config_init = ma_decoder_config_init;
+عام مرادف أنشئ_إعداد_مفكك_ترميز = ma_decoder_config_init;
+عام مرادف ma_decoder_config_init_default = ma_decoder_config_init_default;
+عام مرادف إعداد_مفكك_ترميز_افتراضي = ma_decoder_config_init_default;
+عام مرادف ma_decoder_init = ma_decoder_init;
+عام مرادف أنشئ_مفكك_ترميز = ma_decoder_init;
+عام مرادف ma_decoder_init_memory = ma_decoder_init_memory;
+عام مرادف أنشئ_مفكك_ترميز_لذاكرة = ma_decoder_init_memory;
+عام مرادف ma_decoder_init_vfs = ma_decoder_init_vfs;
+عام مرادف أنشئ_مفكك_ترميز_لنظام_ملفات = ma_decoder_init_vfs;
+عام مرادف ma_decoder_init_file = ma_decoder_init_file;
+عام مرادف أنشئ_مفكك_ترميز_لملف = ma_decoder_init_file;
+عام مرادف ma_decoder_uninit = ma_decoder_uninit;
+عام مرادف حرر_مفكك_الترميز = ma_decoder_uninit;
+عام مرادف ma_decoder_read_pcm_frames = ma_decoder_read_pcm_frames;
+عام مرادف اقرأ_إطارات_مفكك_الترميز = ma_decoder_read_pcm_frames;
+عام مرادف ma_decoder_seek_to_pcm_frame = ma_decoder_seek_to_pcm_frame;
+عام مرادف انتقل_في_مفكك_الترميز_إلى_إطار = ma_decoder_seek_to_pcm_frame;
+عام مرادف ma_decoder_get_data_format = ma_decoder_get_data_format;
+عام مرادف صيغة_بيانات_مفكك_الترميز = ma_decoder_get_data_format;
+عام مرادف ma_decoder_get_cursor_in_pcm_frames = ma_decoder_get_cursor_in_pcm_frames;
+عام مرادف موضع_مفكك_الترميز_بالإطارات = ma_decoder_get_cursor_in_pcm_frames;
+عام مرادف ma_decoder_get_length_in_pcm_frames = ma_decoder_get_length_in_pcm_frames;
+عام مرادف طول_مفكك_الترميز_بالإطارات = ma_decoder_get_length_in_pcm_frames;
+عام مرادف ma_decoder_get_available_frames = ma_decoder_get_available_frames;
+عام مرادف الإطارات_المتاحة_لمفكك_الترميز = ma_decoder_get_available_frames;
+
+عام مرادف ma_decode_file = ma_decode_file;
+عام مرادف فك_ترميز_ملف = ma_decode_file;
+عام مرادف ma_decode_memory = ma_decode_memory;
+عام مرادف فك_ترميز_ذاكرة = ma_decode_memory;
+عام مرادف ma_decode_from_vfs = ma_decode_from_vfs;
+عام مرادف فك_ترميز_من_نظام_ملفات = ma_decode_from_vfs;

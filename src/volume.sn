@@ -1,0 +1,19 @@
+// Levels in decibels, and changing, mixing and silencing frames.
+استورد صوت.مصدر;
+
+عام مرادف ma_volume_linear_to_db = ma_volume_linear_to_db;
+عام مرادف مستوى_خطي_إلى_ديسيبل = ma_volume_linear_to_db;
+عام مرادف ma_volume_db_to_linear = ma_volume_db_to_linear;
+عام مرادف ديسيبل_إلى_مستوى_خطي = ma_volume_db_to_linear;
+عام مرادف ma_apply_volume_factor_pcm_frames = ma_apply_volume_factor_pcm_frames;
+عام مرادف طبق_مستوى_على_إطارات = ma_apply_volume_factor_pcm_frames;
+عام مرادف ma_copy_and_apply_volume_factor_pcm_frames = ma_copy_and_apply_volume_factor_pcm_frames;
+عام مرادف انسخ_إطارات_بمستوى = ma_copy_and_apply_volume_factor_pcm_frames;
+عام مرادف ma_mix_pcm_frames_f32 = ma_mix_pcm_frames_f32;
+عام مرادف امزج_إطارات = ma_mix_pcm_frames_f32;
+عام مرادف ma_copy_pcm_frames = ma_copy_pcm_frames;
+عام مرادف انسخ_إطارات = ma_copy_pcm_frames;
+عام مرادف ma_silence_pcm_frames = ma_silence_pcm_frames;
+عام مرادف أسكت_إطارات = ma_silence_pcm_frames;
+عام مرادف ma_clip_pcm_frames = ma_clip_pcm_frames;
+عام مرادف قص_قيم_إطارات = ma_clip_pcm_frames;

@@ -1,0 +1,50 @@
+// Where the library reads and writes its files.
+استورد صوت.مصدر;
+
+عام مرادف ma_vfs = ma_vfs;
+عام مرادف نظام_ملفات = ma_vfs;
+عام مرادف ma_vfs_callbacks = ma_vfs_callbacks;
+عام مرادف دوال_نظام_ملفات = ma_vfs_callbacks;
+عام مرادف ma_vfs_file = ma_vfs_file;
+عام مرادف ملف_نظام = ma_vfs_file;
+عام مرادف ma_file_info = ma_file_info;
+عام مرادف معلومات_ملف = ma_file_info;
+عام مرادف ma_default_vfs = ma_default_vfs;
+عام مرادف نظام_ملفات_افتراضي = ma_default_vfs;
+عام مرادف ma_open_mode_flags = ma_open_mode_flags;
+عام مرادف نمط_فتح = ma_open_mode_flags;
+عام مرادف ma_seek_origin = ma_seek_origin;
+عام مرادف أصل_انتقال = ma_seek_origin;
+
+عام مرادف ma_default_vfs_allocate = ma_default_vfs_allocate;
+عام مرادف احجز_نظام_ملفات_افتراضيا = ma_default_vfs_allocate;
+
+عام مرادف ma_vfs_open = ma_vfs_open;
+عام مرادف افتح_ملف_نظام = ma_vfs_open;
+عام مرادف ma_vfs_close = ma_vfs_close;
+عام مرادف أغلق_ملف_نظام = ma_vfs_close;
+عام مرادف ma_vfs_read = ma_vfs_read;
+عام مرادف اقرأ_من_ملف_نظام = ma_vfs_read;
+عام مرادف ma_vfs_write = ma_vfs_write;
+عام مرادف اكتب_في_ملف_نظام = ma_vfs_write;
+عام مرادف ma_vfs_seek = ma_vfs_seek;
+عام مرادف انتقل_في_ملف_نظام = ma_vfs_seek;
+عام مرادف ma_vfs_tell = ma_vfs_tell;
+عام مرادف موضع_ملف_نظام = ma_vfs_tell;
+عام مرادف ma_vfs_info = ma_vfs_info;
+عام مرادف معلومات_ملف_نظام = ma_vfs_info;
+عام مرادف ma_vfs_open_and_read_file = ma_vfs_open_and_read_file;
+عام مرادف اقرأ_ملف_نظام_كاملا = ma_vfs_open_and_read_file;
+عام مرادف ma_default_vfs_init = ma_default_vfs_init;
+عام مرادف أنشئ_نظام_ملفات_افتراضيا = ma_default_vfs_init;
+
+عام مرادف MA_OPEN_MODE_READ = MA_OPEN_MODE_READ;
+عام مرادف فتح_للقراءة = MA_OPEN_MODE_READ;
+عام مرادف MA_OPEN_MODE_WRITE = MA_OPEN_MODE_WRITE;
+عام مرادف فتح_للكتابة = MA_OPEN_MODE_WRITE;
+عام مرادف ma_seek_origin_start = ma_seek_origin_start;
+عام مرادف من_البداية = ma_seek_origin_start;
+عام مرادف ma_seek_origin_current = ma_seek_origin_current;
+عام مرادف من_الموضع_الحالي = ma_seek_origin_current;
+عام مرادف ma_seek_origin_end = ma_seek_origin_end;
+عام مرادف من_النهاية = ma_seek_origin_end;

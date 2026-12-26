@@ -1,0 +1,46 @@
+// The library itself: its version, memory and log.
+استورد صوت.مصدر;
+
+عام مرادف ma_allocation_callbacks = ma_allocation_callbacks;
+عام مرادف دوال_ذاكرة = ma_allocation_callbacks;
+عام مرادف ma_log = ma_log;
+عام مرادف سجل = ma_log;
+عام مرادف ma_log_callback = ma_log_callback;
+عام مرادف رد_نداء_سجل = ma_log_callback;
+عام مرادف ma_log_callback_proc = ma_log_callback_proc;
+عام مرادف دالة_سجل = ma_log_callback_proc;
+عام مرادف ma_log_level = ma_log_level;
+عام مرادف مستوى_سجل = ma_log_level;
+
+عام مرادف ma_log_allocate = ma_log_allocate;
+عام مرادف احجز_سجلا = ma_log_allocate;
+
+عام مرادف ma_version = ma_version;
+عام مرادف إصدار_المكتبة = ma_version;
+عام مرادف ma_version_string = ma_version_string;
+عام مرادف نص_إصدار_المكتبة = ma_version_string;
+عام مرادف ma_free = ma_free;
+عام مرادف حرر_ذاكرة_الصوت = ma_free;
+عام مرادف ma_log_callback_init = ma_log_callback_init;
+عام مرادف أنشئ_رد_نداء_سجل = ma_log_callback_init;
+عام مرادف ma_log_init = ma_log_init;
+عام مرادف أنشئ_سجلا = ma_log_init;
+عام مرادف ma_log_uninit = ma_log_uninit;
+عام مرادف حرر_السجل = ma_log_uninit;
+عام مرادف ma_log_register_callback = ma_log_register_callback;
+عام مرادف أضف_رد_نداء_سجل = ma_log_register_callback;
+عام مرادف ma_log_unregister_callback = ma_log_unregister_callback;
+عام مرادف أزل_رد_نداء_سجل = ma_log_unregister_callback;
+عام مرادف ma_log_post = ma_log_post;
+عام مرادف اكتب_في_السجل = ma_log_post;
+عام مرادف ma_log_level_to_string = ma_log_level_to_string;
+عام مرادف مستوى_السجل_إلى_نص = ma_log_level_to_string;
+
+عام مرادف MA_LOG_LEVEL_DEBUG = MA_LOG_LEVEL_DEBUG;
+عام مرادف سجل_تنقيح = MA_LOG_LEVEL_DEBUG;
+عام مرادف MA_LOG_LEVEL_INFO = MA_LOG_LEVEL_INFO;
+عام مرادف سجل_معلومات = MA_LOG_LEVEL_INFO;
+عام مرادف MA_LOG_LEVEL_WARNING = MA_LOG_LEVEL_WARNING;
+عام مرادف سجل_تحذيرات = MA_LOG_LEVEL_WARNING;
+عام مرادف MA_LOG_LEVEL_ERROR = MA_LOG_LEVEL_ERROR;
+عام مرادف سجل_أخطاء = MA_LOG_LEVEL_ERROR;
